@@ -1,11 +1,14 @@
-import { useState } from 'react'
+import { useState } from "react";
 
-import './App.css'
+import "./App.css";
+import HomePage from "./component_pages/home/HomePage";
 
 function App() {
-  return(
-    <div>hii</div>
-  )
+  return (
+    <>
+      <HomePage />
+    </>
+  );
 }
 
-export default App
+export default App;
