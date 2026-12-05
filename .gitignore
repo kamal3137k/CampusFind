@@ -45,3 +45,5 @@ desktop.ini
 # =================================
 *.tmp
 *.bak
+ 
+extra-data.txt

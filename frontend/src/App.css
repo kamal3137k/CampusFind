@@ -1,4 +1,46 @@
-main-btn-1 {
-    border:2px solid #a855f780;
-    background-color: transparent;
+.signin-box {
+    border: 2px solid white;
+    max-width: 400px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.05);
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.1);
+    border-image: none;
+    max-width: 100vh;
+    border-radius: 1.5rem;
+    padding:1rem 1.5rem;
+}
+
+.input-boxes {
+    background: #ffffff0d;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, .1);
+    padding: .7rem;
+    border-radius: 12px;
+    margin:.6rem 0;
+    
+}
+
+.input-boxes:focus {
+    outline: none;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-color: #e3cafc;
+
+}
+
+.btn-boxes {
+    margin:.6rem 0 .8rem;
+    color: white;
+    background: linear-gradient(45deg, blue, rgb(135, 97, 200), rgb(226, 68, 144));
+    padding:.8rem;
+    outline: none;
+    border-radius: 14px;
+}
+
+.btn-boxes:hover{
+box-shadow: 
+     -15px 12px 15px -10px rgba(0, 0, 255, 0.30),       /* 15% opacity */
+     0px 14px 18px -10px rgba(135, 97, 200, 0.30),   /* 18% opacity */
+     15px 12px 15px -10px rgba(226, 68, 144, 0.3);   /* 15% opacity */
 }
