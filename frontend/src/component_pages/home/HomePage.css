@@ -1,0 +1,39 @@
+.hero-h2{
+   background-image: linear-gradient(90deg,  rgb(127, 172, 245), rgb(138, 110, 186), rgb(226, 68, 144));
+  background-clip: text;
+  color: transparent;
+}
+.works-main{
+   background: linear-gradient(180deg, #06011c, #0a0718,#332361);
+  color: #ffffff; /* Ensure text is readable against the background */
+  padding: 8rem 20px;
+  height: 100vh;
+}.workPage-Mainboxes{
+    background: #ffffff0d;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, .1);
+    padding:0 2.3rem;
+    border-radius:40px;
+    margin: .6rem 0;
+    transition: all 0.3s ease;
+
+
+}
+
+.workPage-Mainboxes:hover{
+    box-shadow: 
+    15.5px 12.2px 15px 11.2px rgba(0, 0, 255, 0.18),
+    -0.1px 14.7px 18px 10.8px rgba(135, 97, 200, 0.18),
+    15.5px 12.2px 15px 11.2px rgba(226, 68, 144, 0.18);
+        transform: translateY(-8px);
+
+}
+
+
+
+.RecentFound-main{
+  background: linear-gradient(180deg, #000002, #0a0421,#1c0f42);
+  color: #ffffff; /* Ensure text is readable against the background */
+  padding: 8rem 20px;
+
+}

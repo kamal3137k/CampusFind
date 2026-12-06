@@ -1,0 +1,147 @@
+
+export const SAMPLE_ITEMS = [
+  {
+    _id: "1",
+    founderName: "Rohan Sharma",
+    founderEmail: "rohan.sharma@gmail.com",
+    title: "Black Titan Analog Watch",
+    description: "Found a black leather strap Titan watch near the reading table.",
+    category: "Watch",
+    foundLocation: "Central Library, 2nd Floor",
+    imageUrl: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80",
+    timeAgo: "2 hours ago",
+    status: "available"
+  },
+  {
+    _id: "2",
+    founderName: "Simran Kaur",
+    founderEmail: "simran.kaur@gmail.com",
+    title: "Apple AirPods Pro",
+    description: "White charging case with a small scratch on the back, found on bench.",
+    category: "Electronic",
+    foundLocation: "Main Cafeteria",
+    imageUrl: "https://images.unsplash.com/photo-1588423771073-b8903fbb85b5?auto=format&fit=crop&w=800&q=80",
+    timeAgo: "8 hours ago",
+    status: "available"
+  },
+  {
+    _id: "3",
+    founderName: "Aman Verma",
+    founderEmail: "aman.verma@gmail.com",
+    title: "Blue Steel Water Bottle",
+    description: "1-liter insulated blue steel bottle left near the whiteboard.",
+    category: "Bottles",
+    foundLocation: "Computer Lab 3, Block B",
+    imageUrl: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
+    timeAgo: "5 hours ago",
+    status: "available"
+  },
+  {
+    _id: "4",
+    founderName: "Neha Gupta",
+    founderEmail: "neha.gupta@gmail.com",
+    title: "Brown Leather Wallet & Student ID",
+    description: "Contains college ID card and a metro card, no cash inside.",
+    category: "Wallet/ID",
+    foundLocation: "Auditorium Gate 2",
+    imageUrl: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80",
+    timeAgo: "1 day ago",
+    status: "available"
+  },
+  {
+    _id: "5",
+    founderName: "Arjun Singh",
+    founderEmail: "arjun.singh@gmail.com",
+    title: "Dell 65W Laptop Charger",
+    description: "Black Type-C laptop adapter left plugged into the wall socket.",
+    category: "Electronic",
+    foundLocation: "Seminar Hall A",
+    imageUrl: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80",
+    timeAgo: "3 hours ago",
+    status: "available"
+  },
+  {
+    _id: "6",
+    founderName: "Priya Mehta",
+    founderEmail: "priya.mehta@gmail.com",
+    title: "Bike Keys with Red Keychain",
+    description: "Set of two keys attached to a red fabric keychain.",
+    category: "Keys",
+    foundLocation: "Student Parking Lot",
+    imageUrl: "https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=800&q=80",
+    timeAgo: "12 hours ago",
+    status: "available"
+  },
+  {
+    _id: "7",
+    founderName: "Rahul Malhotra",
+    founderEmail: "rahul.malhotra@gmail.com",
+    title: "Black HP Laptop Bag",
+    description: "Black HP laptop bag with multiple compartments, found near the classroom entrance.",
+    category: "Bags",
+    foundLocation: "Block A, Room 204",
+    imageUrl: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
+    timeAgo: "4 hours ago",
+    status: "available"
+  },
+  {
+    _id: "8",
+    founderName: "Anjali Sharma",
+    founderEmail: "anjali.sharma@gmail.com",
+    title: "Blue Ballpoint Pen Set",
+    description: "A small set of three blue ballpoint pens found on a classroom desk.",
+    category: "Stationery",
+    foundLocation: "Lecture Hall 2",
+    imageUrl: "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=800&q=80",
+    timeAgo: "6 hours ago",
+    status: "available"
+  },
+  {
+    _id: "9",
+    founderName: "Vikram Patel",
+    founderEmail: "vikram.patel@gmail.com",
+    title: "Grey Wireless Mouse",
+    description: "Grey wireless mouse with USB receiver attached, found near a computer workstation.",
+    category: "Electronic",
+    foundLocation: "Computer Lab 1, Block C",
+    imageUrl: "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80",
+    timeAgo: "10 hours ago",
+    status: "available"
+  },
+  {
+    _id: "10",
+    founderName: "Pooja Verma",
+    founderEmail: "pooja.verma@gmail.com",
+    title: "Pink Floral Notebook",
+    description: "Pink notebook with a floral cover, containing handwritten class notes.",
+    category: "Stationery",
+    foundLocation: "College Canteen",
+    imageUrl: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=800&q=80",
+    timeAgo: "1 day ago",
+    status: "available"
+  },
+  {
+    _id: "11",
+    founderName: "Karan Gill",
+    founderEmail: "karan.gill@gmail.com",
+    title: "Black Sunglasses",
+    description: "Black-framed sunglasses found on a bench near the sports ground.",
+    category: "Accessories",
+    foundLocation: "College Sports Ground",
+    imageUrl: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80",
+    timeAgo: "7 hours ago",
+    status: "available"
+  },
+  {
+    _id: "12",
+    founderName: "Mehak Arora",
+    founderEmail: "mehak.arora@gmail.com",
+    title: "White USB Flash Drive",
+    description: "White 32GB USB flash drive found near the projector table.",
+    category: "Electronic",
+    foundLocation: "Seminar Hall B",
+    imageUrl: "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=800&q=80",
+    timeAgo: "2 days ago",
+    status: "available"
+  }
+];

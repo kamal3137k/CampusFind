@@ -9,6 +9,7 @@ import FoundPage from "./component_pages/foundItems/FoundPage";
 function App() {
   return (
     <>
+      <HomePage/>
       <LostPage/>
     </>
   );
