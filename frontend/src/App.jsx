@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import LostPage from './component_pages/lostItems/LostPage'
 import "./App.css";
 import HomePage from "./component_pages/home/HomePage";
 import Login from "./component_pages/signInSetup/Login";
@@ -9,7 +9,7 @@ import FoundPage from "./component_pages/foundItems/FoundPage";
 function App() {
   return (
     <>
-      <FoundPage/>
+      <LostPage/>
     </>
   );
 }
