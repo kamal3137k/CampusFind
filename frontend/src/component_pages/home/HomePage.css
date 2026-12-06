@@ -37,3 +37,18 @@
   padding: 8rem 20px;
 
 }
+
+.home-navbar{
+   position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #ffffff17; 
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  
+  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+

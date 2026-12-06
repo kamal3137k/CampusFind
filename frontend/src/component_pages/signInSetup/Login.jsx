@@ -14,7 +14,7 @@ function Login() {
       }}
     >
       <div className="signin-box d-flex flex-column align-items-center ">
-        <img src="/media/MainLogo.png" style={{ width: "7rem" }} />
+        <img src="/media/CampusFind-logo.svg" style={{ width: "4rem" , margin:"1rem" }}  />
         <h3 style={{fontWeight:"700"}}>Welcome Back</h3>
         <p className="fg-2">Sign in to continue to CampusFind</p>
         <form className="d-flex flex-column mt-4" style={{width:"55vh"}}>
