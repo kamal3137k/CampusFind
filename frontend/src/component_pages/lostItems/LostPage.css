@@ -1,0 +1,33 @@
+.card:hover{
+  transform: translateY(-8px);
+  border: none;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+  
+  padding: 5px;
+  
+}
+.card-body{
+    padding-bottom: 15px;
+}
+
+@media(max-width:765px){
+    .lost-heading{
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 12px !important;
+    }
+    .lost-search{
+    width: 100%;
+    flex: 1;
+    }
+    .heading-text{
+        text-align: center;
+    }
+    .lost-search-button{
+        
+        text-align: center;
+    }
+    .lost-card-img{
+        height: 190px;
+    }
+}
