@@ -36,6 +36,7 @@
     padding:.8rem;
     outline: none;
     border-radius: 14px;
+    border-color: rgb(194, 155, 155);
 }
 
 .btn-boxes:hover{
