@@ -1,11 +1,3 @@
-<<<<<<< HEAD
-import React from 'react';
-function LostPage() {
-    return ( <>LostPage</>);
-}
-
-export default LostPage;
-=======
 import React, { useState } from "react";
 import { MapPin } from "lucide-react";
 import "./LostPage.css";
@@ -180,4 +172,3 @@ export default function LostPage() {
     </div>
   );
 }
->>>>>>> e02558afead155dd0a9356c959dd9a16f2e80144
