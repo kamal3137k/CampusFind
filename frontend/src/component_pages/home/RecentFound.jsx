@@ -2,7 +2,7 @@ import React from "react";
 import { SAMPLE_ITEMS } from "../../data/LostItemsData";
 import { Link } from "react-router-dom";
 
-function RecentFound() {
+function RecentFound({isLogined}) {
   return (
     <div className="RecentFound-main">
       <div className="container">
@@ -40,7 +40,7 @@ function RecentFound() {
                         {item.timeAgo}
                       </p>
                      </span>
-                      <Link to={`/lostItems/item/${item._id}`} className="fg-1 main-btn-2 fs-sm" style={{padding:".6rem 1.1rem" , fontSize:"12px"}}>
+                      <Link to={isLogined?`/lostItems/item/${item._id}`:"/login"} className="fg-1 main-btn-2 fs-sm" style={{padding:".6rem 1.1rem" , fontSize:"12px"}}>
                       View Details <i className="fa-solid fa-arrow-right-long"></i>
                     </Link>
                     </div>
@@ -50,7 +50,7 @@ function RecentFound() {
               ))}
             </div>
           </div>
-          <Link to="/lostItems" className="main-btn-2">View All Activity <i className="ms-3 fa-solid fa-arrow-right-long"></i></Link>
+          <Link to={isLogined?"/lostItems":"/login"} className="main-btn-2">View All Activity <i className="ms-3 fa-solid fa-arrow-right-long"></i></Link>
         </div>
       </div>
     </div>

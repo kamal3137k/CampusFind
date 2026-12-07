@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-function Login() {
+
+function Login({setIsLogined}) {
   const url = "http://localhost:5000";
   const [formData, setformData] = useState({
     email: "",
@@ -10,6 +11,7 @@ function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
 
   const OnChange = (e) => {
     const { name, value } = e.target;
@@ -23,6 +25,7 @@ function Login() {
     e.preventDefault();
     setError("");
     setLoading(true);
+    
     try {
       const res = await fetch(`${url}/login`, {
         method: "POST",
@@ -37,7 +40,9 @@ function Login() {
         setError(data.message || "invalid email or password");
         return;
       }
+      setIsLogined(true);
       navigate("/");
+
     } catch (err) {
       setError("Could not connect to the server");
     } finally {

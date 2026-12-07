@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-function Navbar() {
+function Navbar({ isLogined, setIsLogined }) {
   const [isVisible, setIsVisible] = useState(false);
   return (
     <div className="home-navbar px-6 py-3">
@@ -15,9 +15,24 @@ function Navbar() {
             />{" "}
             <span className="hero-h2 fs-lg fw-bold ">CampusFind</span>
           </Link>
-          <Link to="/login" className="main-btn-1" style={{padding:"10px 24px"}}>
-            <i className="fa-solid fa-arrow-right-to-bracket"></i> Sign In
-          </Link>
+          {isLogined ? (
+            <Link
+              to="/"
+              className="main-btn-1"
+              style={{ padding: "10px 24px" }}
+              onClick={()=>{setIsLogined(false)}}
+            >
+              <i className="fa-solid fa-arrow-right-to-bracket"></i> Logout
+            </Link>
+          ) : (
+            <Link
+              to="/login"
+              className="main-btn-1"
+              style={{ padding: "10px 24px" }}
+            >
+              <i className="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+            </Link>
+          )}
         </div>
       </div>
     </div>

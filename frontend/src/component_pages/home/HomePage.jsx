@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Hero from "./Hero";
 import "./HomePage.css";
 import Works from "./Works";
@@ -6,15 +6,14 @@ import RecentFound from "./RecentFound";
 import Navbar from "./Navbar";
 import Footer from "../Footer";
 
-function HomePage() {
+function HomePage({ isLogined, setIsLogined }) {
   return (
     <>
-      <Navbar/>
-      <Hero />
+      <Navbar  isLogined={isLogined} setIsLogined={setIsLogined}/>
+      <Hero isLogined={isLogined}/>
       <Works />
-      <RecentFound/>
-      <Footer/>
-
+      <RecentFound isLogined={isLogined}/>
+      <Footer />
     </>
   );
 }

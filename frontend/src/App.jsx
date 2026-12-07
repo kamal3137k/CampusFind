@@ -10,15 +10,32 @@ import Footer from "./component_pages/Footer";
 import { Routes, Route } from "react-router-dom";
 
 function App() {
+  const [isLogined, setIsLogined] = useState(false);
+
   return (
     <>
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/foundItem" element={<FoundPage />} />
+        <Route path="/" element={<HomePage isLogined={isLogined} setIsLogined={setIsLogined} />} />
+
+        <Route
+          path="/foundItem"
+          element={<FoundPage isLogined={isLogined} />}
+        />
+
         <Route path="/lostItems" element={<LostPage />} />
-        <Route path="lostItems/item/:id" element={<ItemDetailsPage />} />
-        <Route path="login" element={<Login />} />
-        <Route path="register" element={<Register />} />
+
+        <Route path="/lostItems/item/:id" element={<ItemDetailsPage />} />
+
+        <Route
+          path="/login"
+          element={
+            <Login
+              setIsLogined={setIsLogined}
+            />
+          }
+        />
+
+        <Route path="/register" element={<Register />} />
       </Routes>
     </>
   );
