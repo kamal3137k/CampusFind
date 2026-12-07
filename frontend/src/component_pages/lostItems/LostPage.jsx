@@ -2,12 +2,13 @@ import React, { useState } from "react";
 import { MapPin } from "lucide-react";
 import "./LostPage.css";
 import { SAMPLE_ITEMS } from "../../data/LostItemsData";
+import { useNavigate } from "react-router-dom";
 
 export default function LostPage() {
   const [item] = useState(SAMPLE_ITEMS);
   const [search, setsearch] = useState("");
   const [selectType, setSelectType] = useState("all");
-
+  const navigate = useNavigate();
   const filteritem = item.filter((item) => {
     const query = search.trim().toLowerCase();
     const matchResult =
@@ -27,7 +28,8 @@ export default function LostPage() {
     <div
       className="container-fluid px-0"
       style={{
-        background: "linear-gradient(90deg, #7cc4ff 0%, #9ab4ff 30%, #c792ea 65%, #ff85b3 100%)",
+        background:
+          "linear-gradient(90deg, #7cc4ff 0%, #9ab4ff 30%, #c792ea 65%, #ff85b3 100%)",
         padding: "24px 32px",
         minHeight: "100vh",
         color: "#0b0d17",
@@ -60,6 +62,7 @@ export default function LostPage() {
         <button
           type="button"
           className="btn btn-success text-white fw-medium px-3 py-2 found-button"
+          onClick={() => navigate(`/FoundPage`)}
         >
           Add Found Item
         </button>
@@ -68,12 +71,12 @@ export default function LostPage() {
       {filteritem.length === 0 ? (
         <p className="text-muted">Not matching found !</p>
       ) : (
-        <div
-          className="row"
-        >
+        <div className="row">
           {filteritem.map((item) => (
-            <div key={item._id} className="col-3 offset-1 card border-0 bg-transparent lost-page-item"
-        
+            <div
+              key={item._id}
+              className="col-3 offset-1 card border-0 bg-transparent lost-page-item"
+              onClick={() => navigate(`/item/${item._id}`)}
             >
               <img
                 src={item.imageUrl}
@@ -84,9 +87,8 @@ export default function LostPage() {
                   objectFit: "cover",
                   borderRadius: "16px",
                   display: "block",
-                 
-                  }}
-                  className="lost-card-img"
+                }}
+                className="lost-card-img"
               />
               <div className="card-body px-0 pt-2 pb-0">
                 <h6 className="card-title fw-semibold mb-1">{item.title}</h6>
