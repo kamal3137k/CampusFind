@@ -17,7 +17,7 @@ app.use(express.urlencoded({ extended: true }));
 const PORT = process.env.PORT || 5000;
 
 mongoose
-  .connect(process.env.MONGODB_URI)
+  .connect("mongodb+srv://kamal3137k_db_user:QmXiqRUQcAh0Vsur@campusfind.vv2748p.mongodb.net")
   .then(() => {
     console.log("MongoDB connected successfully");
 
@@ -30,7 +30,7 @@ mongoose
   });
 
 app.get("/", (req, res) => {
-  res.send("Medicare Backend is running!");
+  res.send("Lost and Find portal Backend is running!");
 });
 
 app.post("/register", async (req, res) => {
