@@ -95,5 +95,5 @@ function Register() {
     </div>
   );
 }
-
+// just fix
 export default Register;
