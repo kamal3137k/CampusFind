@@ -1,6 +1,48 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+
 function Register() {
+  const [formData, setformData] = useState({
+    fullName: "",
+    phoneNo: "",
+    campus: "IKG PTU main campus,kapurthala",
+    email: "",
+    password: "",
+  });
+
+  const handle = (e) => {
+    setformData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const url = "http://localhost:5000";
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    try {
+      const res = await fetch(`${url}/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.message || "Registration failed");
+        return;
+      }
+      navigate("/login");
+    } catch (err) {
+      setError("Server error");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div
       className="d-flex align-items-center justify-content-center"
@@ -14,11 +56,25 @@ function Register() {
       }}
     >
       <div className="signin-box d-flex flex-column align-items-center my-7">
-        <img src="/media/CampusFind-logo.svg" style={{ width: "4rem" , margin:"1rem" }} />
+        <img
+          src="/media/CampusFind-logo.svg"
+          style={{ width: "4rem", margin: "1rem" }}
+          alt="CampusFind logo"
+        />
         <h3 style={{ fontWeight: "700" }}>Create Account</h3>
         <p className="fg-2">Join the CampusFind community</p>
-        <form className="d-flex flex-column mt-4" style={{ width: "55vh" }}>
-          
+
+        {error && (
+          <div className="alert alert-danger py-2 px-3 mt-2" role="alert">
+            {error}
+          </div>
+        )}
+
+        <form
+          className="d-flex flex-column mt-4"
+          style={{ width: "55vh" }}
+          onSubmit={handleSubmit}
+        >
           <label htmlFor="fullName" className="mt-4">
             <i className="fa-regular fa-user"></i> Full Name
           </label>
@@ -27,6 +83,8 @@ function Register() {
             name="fullName"
             className="input-boxes "
             placeholder="Jel-so-mee-nah"
+            value={formData.fullName}
+            onChange={handle}
           />
 
           <label htmlFor="email" className="mt-4">
@@ -38,7 +96,10 @@ function Register() {
             className="input-boxes "
             type="email"
             placeholder="you@example.com"
+            value={formData.email}
+            onChange={handle}
           />
+
           <label htmlFor="campus" className="mt-4">
             <i className="fa-solid fa-school"></i> Campus
           </label>
@@ -46,21 +107,28 @@ function Register() {
             id="campus"
             name="campus"
             className="input-boxes "
-            placeholder=""
+            value={formData.campus}
+            onChange={handle}
           >
-            <option value="IKG PTU main campus,kapurthala" >IKG PTU main campus,kapurthala</option>
-            <option value="Others" className="input-boxes">Others</option>
+            <option value="IKG PTU main campus,kapurthala">
+              IKG PTU main campus,kapurthala
+            </option>
+            <option value="Others" className="input-boxes">
+              Others
+            </option>
           </select>
 
-          <label htmlFor="PhoneNo" className="mt-4">
+          <label htmlFor="phoneNo" className="mt-4">
             <i className="fa-regular fa-user"></i> Phone Number
           </label>
           <input
-            id="PhoneNo"
-            name="PhoneNo"
+            id="phoneNo"
+            name="phoneNo"
             type="tel"
             className="input-boxes "
             placeholder="+91 ********"
+            value={formData.phoneNo}
+            onChange={handle}
           />
 
           <label htmlFor="password">
@@ -72,12 +140,16 @@ function Register() {
             className="input-boxes"
             type="password"
             placeholder="^^^^^^"
+            value={formData.password}
+            onChange={handle}
           />
 
-          <button className="btn-boxes">
-            <i className="fa-solid fa-user-plus"></i> Create Account
+          <button className="btn-boxes" type="submit" disabled={loading}>
+            <i className="fa-solid fa-user-plus"></i>{" "}
+            {loading ? "Creating Account..." : "Create Account"}
           </button>
         </form>
+
         <Link to="/login" style={{ color: "#c084fc" }}>
           Already have an account? Sign in
         </Link>
