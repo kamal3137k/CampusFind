@@ -24,10 +24,10 @@ function Hero() {
           their college — fast, smart, and secure.
         </p>
         <div className='mt-8'>
-          <Link to="/lost" className=" main-btn-1">
+          <Link to="/lostItems" className=" main-btn-1">
             <i className="fa-solid fa-magnifying-glass"></i> <span>I Lost Something</span>
           </Link>
-          <Link to="/lost" className=" main-btn-2 " >
+          <Link to="/foundItem" className=" main-btn-2 " >
             <i className="fa-solid fa-location-dot"></i> <span>I Found Something</span>
           </Link>
         </div>

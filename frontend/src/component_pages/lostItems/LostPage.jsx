@@ -3,6 +3,7 @@ import { MapPin } from "lucide-react";
 import "./LostPage.css";
 import { SAMPLE_ITEMS } from "../../data/LostItemsData";
 import { useNavigate } from "react-router-dom";
+import Footer from "../Footer";
 
 export default function LostPage() {
   const [item] = useState(SAMPLE_ITEMS);
@@ -25,82 +26,79 @@ export default function LostPage() {
   });
 
   return (
-    <div
-      className="container-fluid px-0"
-      style={{
-        background:
-          "linear-gradient(90deg, #7cc4ff 0%, #9ab4ff 30%, #c792ea 65%, #ff85b3 100%)",
-        padding: "24px 32px",
-        minHeight: "100vh",
-        color: "#0b0d17",
-      }}
-    >
-      <div className="d-flex align-items-center justify-content-between gap-3 pb-3 mb-4 border-bottom lost-heading">
-        <h4 className="fw-semibold mb-0 heading-text">Explore Lost Items</h4>
+    <>
+      <div
+        className="container-fluid px-0 "
+        style={{
+          background:
+            "linear-gradient(90deg, #7cc4ff 0%, #9ab4ff 30%, #c792ea 65%, #ff85b3 100%)",
+          padding: "27px 32px 50px",
+          minHeight: "100vh",
+          color: "#0b0d17",
+        }}
+      >
+        <div className="d-flex align-items-center justify-content-between gap-3 pb-3 mb-4 border-bottom lost-heading">
+          <h4 className="fw-semibold mb-0 heading-text">Explore Lost Items</h4>
 
-        <form
-          onSubmit={(e) => e.preventDefault()}
-          className="d-flex align-items-center gap-2"
-        >
-          <input
-            type="text"
-            className="form-control rounded-pill px-3 lost-search"
-            style={{ width: "270px" }}
-            value={search}
-            onChange={(e) => setsearch(e.target.value)}
-            placeholder="Search Watch, Bottle..."
-          />
-          <button
-            type="submit"
-            className="btn rounded-pill fw-semibold text-white px-4 lost-search-button"
-            style={{ backgroundColor: "#ff385c" }}
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            className="d-flex align-items-center gap-2"
           >
-            Search
-          </button>
-        </form>
-
-        <button
-          type="button"
-          className="btn btn-success text-white fw-medium px-3 py-2 found-button"
-          onClick={() => navigate(`/FoundPage`)}
-        >
-          Add Found Item
-        </button>
-      </div>
-
-      {filteritem.length === 0 ? (
-        <p className="text-muted">Not matching found !</p>
-      ) : (
-        <div className="row">
-          {filteritem.map((item) => (
-            <div
-              key={item._id}
-              className="col-3 offset-1 card border-0 bg-transparent lost-page-item"
-              onClick={() => navigate(`/item/${item._id}`)}
+            <input
+              type="text"
+              className="form-control rounded-pill px-3 lost-search"
+              style={{ width: "270px" }}
+              value={search}
+              onChange={(e) => setsearch(e.target.value)}
+              placeholder="Search Watch, Bottle..."
+            />
+            <button
+              type="submit"
+              className="btn rounded-pill fw-semibold text-white px-4 lost-search-button"
+              style={{ backgroundColor: "#ff385c" }}
             >
-              <img
-                src={item.imageUrl}
-                alt={item.title}
-                style={{
-                  width: "100%",
-                  height: "280px",
-                  objectFit: "cover",
-                  borderRadius: "16px",
-                  display: "block",
-                }}
-                className="lost-card-img"
-              />
-              <div className="card-body px-0 pt-2 pb-0">
-                <h6 className="card-title fw-semibold mb-1">{item.title}</h6>
-                <p className="card-text text-muted small mb-0 d-flex align-items-center gap-1">
-                  <MapPin size={15} />
-                  <span>{item.foundLocation}</span>
-                </p>
-              </div>
-            </div>
-          ))}
+              Search
+            </button>
+          </form>
+
+          <span></span>
         </div>
-      )}
-    </div>
+
+        {filteritem.length === 0 ? (
+          <p className="text-muted">Not matching found !</p>
+        ) : (
+          <div className="row">
+            {filteritem.map((item) => (
+              <div
+                key={item._id}
+                className="col-3 offset-1 card border-0 bg-transparent lost-page-item"
+                onClick={() => navigate(`/lostItems/item/${item._id}`)}
+              >
+                <img
+                  src={item.imageUrl}
+                  alt={item.title}
+                  style={{
+                    width: "100%",
+                    height: "280px",
+                    objectFit: "cover",
+                    borderRadius: "16px",
+                    display: "block",
+                  }}
+                  className="lost-card-img"
+                />
+                <div className="card-body px-0 pt-2 pb-0">
+                  <h6 className="card-title fw-semibold mb-1">{item.title}</h6>
+                  <p className="card-text text-muted small mb-0 d-flex align-items-center gap-1">
+                    <MapPin size={15} />
+                    <span>{item.foundLocation}</span>
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      <Footer />
+    </>
   );
 }

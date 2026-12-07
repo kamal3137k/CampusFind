@@ -29,8 +29,9 @@ function RecentFound() {
                   />
                   <div className=" d-flex flex-column gap-5 mx-5 mt-3">
                     <h6 className="mt-5 fw-semibold fs-md">{item.title}</h6>
-                    <div>
-                      <p className="fs-sm fg-1">
+                    <div className="d-flex align-items-center justify-content-between">
+                     <span>
+                       <p className="fs-sm fg-1">
                         <i className="fa-solid fa-location-dot me-3"></i>{" "}
                         {item.foundLocation}
                       </p>
@@ -38,7 +39,12 @@ function RecentFound() {
                         <i className="fa-regular fa-clock me-2"></i>{"  "}
                         {item.timeAgo}
                       </p>
+                     </span>
+                      <Link to={`/lostItems/item/${item._id}`} className="fg-1 main-btn-2 fs-sm" style={{padding:".6rem 1.1rem" , fontSize:"12px"}}>
+                      View Details <i className="fa-solid fa-arrow-right-long"></i>
+                    </Link>
                     </div>
+                    
                   </div>
                 </div>
               ))}
