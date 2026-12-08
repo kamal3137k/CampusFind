@@ -15,7 +15,12 @@ function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<HomePage isLogined={isLogined} setIsLogined={setIsLogined} />} />
+        <Route
+          path="/"
+          element={
+            <HomePage isLogined={isLogined} setIsLogined={setIsLogined} />
+          }
+        />
 
         <Route
           path="/foundItem"
@@ -26,14 +31,7 @@ function App() {
 
         <Route path="/lostItems/item/:id" element={<ItemDetailsPage />} />
 
-        <Route
-          path="/login"
-          element={
-            <Login
-              setIsLogined={setIsLogined}
-            />
-          }
-        />
+        <Route path="/login" element={<Login setIsLogined={setIsLogined} />} />
 
         <Route path="/register" element={<Register />} />
       </Routes>

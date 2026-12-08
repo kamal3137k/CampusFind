@@ -61,7 +61,7 @@ function Footer() {
               © 2025 CampusFind. All rights reserved.
             </p>
             <p className="fg-2  text-light mb-0">
-              Powered by <span className="fw-semibold">EkaAi Tech</span>
+              Powered by <span className="fw-semibold">developed by J&K&H</span>
             </p>
           </div>
         </div>

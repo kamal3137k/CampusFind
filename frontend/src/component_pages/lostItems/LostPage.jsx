@@ -3,6 +3,7 @@ import { MapPin } from "lucide-react";
 import "./LostPage.css";
 import { SAMPLE_ITEMS } from "../../data/LostItemsData";
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Footer from "../Footer";
 
 export default function LostPage() {
@@ -30,8 +31,7 @@ export default function LostPage() {
       <div
         className="container-fluid px-0 "
         style={{
-          background:
-            "linear-gradient(90deg, #7cc4ff 0%, #9ab4ff 30%, #c792ea 65%, #ff85b3 100%)",
+          background: "linear-gradient(180deg, #0c0725, #241f38, #110c2d)",
           padding: "27px 32px 50px",
           minHeight: "100vh",
           color: "#0b0d17",
@@ -44,18 +44,22 @@ export default function LostPage() {
             onSubmit={(e) => e.preventDefault()}
             className="d-flex align-items-center gap-2"
           >
+            <Link to="/" className="main-btn-2 LostPage-mainBtns">
+              <i className="ms-3 fa-solid fa-arrow-left"></i>
+              Home{" "}
+            </Link>
             <input
               type="text"
-              className="form-control rounded-pill px-3 lost-search"
-              style={{ width: "270px" }}
+              className="form-control lost-search main-btn-2"
+              style={{ padding: ".8rem 1.5rem" }}
               value={search}
               onChange={(e) => setsearch(e.target.value)}
               placeholder="Search Watch, Bottle..."
             />
             <button
               type="submit"
-              className="btn rounded-pill fw-semibold text-white px-4 lost-search-button"
-              style={{ backgroundColor: "#ff385c" }}
+              className=" main-btn-1"
+              style={{ padding: ".6rem 1.5rem" }}
             >
               Search
             </button>

@@ -13,7 +13,7 @@ function Hero({ isLogined }) {
         color: "white",
       }}
     >
-      <div className="d-flex flex-column align-items-center justify-content-center text-center " style={{paddingTop:"4.5rem"}}>
+      <div className="d-flex flex-column align-items-center justify-content-center text-center " style={{paddingTop:"4.7rem"}}>
         <h1 style={{fontSize:"5.5rem", fontWeight:"700"}}>
           Lost something on
           <br /> campus?
@@ -24,7 +24,7 @@ function Hero({ isLogined }) {
           their college — fast, smart, and secure.
         </p>
         <div className='mt-8'>
-          <Link to={isLogined?"/lostItems":"/login"} className=" main-btn-1">
+          <Link to={isLogined?"/lostItems":"/login"} className=" main-btn-1 ">
             <i className="fa-solid fa-magnifying-glass"></i> <span>I Lost Something</span>
           </Link>
           <Link to={isLogined?"/foundItem":"/login"} className=" main-btn-2 " >
