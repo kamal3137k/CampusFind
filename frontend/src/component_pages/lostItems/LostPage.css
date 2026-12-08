@@ -1,12 +1,12 @@
-.card:hover{
+.card{
  
   border: none;
-  
-  
-}
-.card-body{
     padding-bottom: 15px;
+  
+  
 }
+
+  
 
 @media(max-width:765px){
     .lost-heading{

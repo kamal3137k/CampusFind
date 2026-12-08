@@ -38,7 +38,7 @@ export default function LostPage() {
         }}
       >
         <div className="d-flex align-items-center justify-content-between gap-3 pb-3 mb-4 border-bottom lost-heading">
-          <h4 className="fw-semibold mb-0 heading-text">Explore Lost Items</h4>
+          <h4 className="fw-semibold mb-0 heading-text fg-1">Explore Lost Items</h4>
 
           <form
             onSubmit={(e) => e.preventDefault()}
